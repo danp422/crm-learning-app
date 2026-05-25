@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Learning App</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fefefe;
+  color: #00094a;
+  scroll-behavior: smooth;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #00094a;
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 100px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* INTRO */
+.intro { text-align:center; margin-bottom:50px; }
+.intro p { font-size:18px; }
+
+/* EXERCISE */
+.exercise {
+  background:#63dbf5;
+  padding:30px;
+  border-radius:15px;
+  margin-bottom:40px;
+}
+
+/* HERO */
+.hero {
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  background:linear-gradient(135deg,#00649f,#516cee);
+  color:white;
+  padding:40px;
+  border-radius:15px;
+  margin-bottom:50px;
+}
+
+.hero img { width:100%; border-radius:10px; }
+
+.hero-text { flex:1; min-width:280px; }
+.hero-img { flex:1; min-width:280px; }
+
+.cta {
+  background:#63dbf5;
+  color:#00094a;
+  padding:12px 25px;
+  border-radius:30px;
+  display:inline-block;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+/* GRID */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  background:#63dbf5;
+}
+
+/* DATA MODEL */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 25px;
+}
+
+.table-box {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+/* DATA MODEL SVG */
+.schema {
+  margin-top: 60px;
+  text-align: center;
+}
+
+svg {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background:#fff;
+  margin:5% auto;
+  padding:20px;
+  border-radius:10px;
+  width:90%;
+  max-width:900px;
+  overflow:auto;
+}
+
+.close {
+  float:right;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* TABLE */
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+
+th {
+  background:#00649f;
+  color:#fff;
+}
+
+th, td {
+  padding:8px;
+  border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+</nav>
+
+<section id="home">
+<div class="container">
+
+<div class="intro">
+<h1>Digestive Health Campaign</h1>
+<p>Learn how to build CRM audience segments using real data models and business logic.</p>
+</div>
+
+<div class="exercise">
+<h2>Time to practice</h2>
+<p>
+Translate business needs into segmentation rules<br><br>
+Select a spokesperson to present:
+<ul>
+	<li>👉 “Our segment definition”</li>
+	<li>Data logic</li>
+	<li>Short explanation</li>
+</ul>
+</p>
+</div>
+
+<!-- HERO CLIENT BRIEF -->
+<div class="hero">
+<div class="hero-text">
+<h1>Client Brief</h1>
+<p>
+We are launching a new digestive health product.
+We want to target users who are already interested in digestive health but haven’t purchased recently.
+We also want to prioritize engaged users to maximize conversion, and we prefer using their preferred channel whenever possible.
+</p>
+<div class="cta" onclick="scrollToData()">Explore the Data</div>
+</div>
+<div class="hero-img">
+<img src="https://t4.ftcdn.net/jpg/03/83/25/83/360_F_383258331_D8imaEMl8Q3lf7EKU2Pi78Cn0R7KkW9o.jpg">
+</div>
+</div>
+
+<!-- DATA MODEL -->
+<div class="container">
+<h1 id="data">Client Database</h1>
+<h2>Description</h2>
+</div>
+<div class="data-grid">
+
+<div class="table-box">
+<h3>🧑 Customers</h3>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Customer_ID</td><td>Unique identifier</td></tr>
+<tr><td>Age</td><td>Numeric</td></tr>
+<tr><td>Gender</td><td>M / F / Other</td></tr>
+<tr><td>Country</td><td>Country of residence</td></tr>
+<tr><td>Registration_Date</td><td>Date user signed up</td></tr>
+</table>
+</div>
+
+<div class="table-box">
+<h3>📬 Consent_Channels</h3>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Customer_ID</td><td>Link to Customers</td></tr>
+<tr><td>Email_Optin</td><td>Yes / No</td></tr>
+<tr><td>SMS_Optin</td><td>Yes / No</td></tr>
+<tr><td>WhatsApp_Optin</td><td>Yes / No</td></tr>
+</table>
+</div>
+
+<div class="table-box">
+<h3>🛒 Transactions</h3>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Transaction_ID</td><td>Unique identifier</td></tr>
+<tr><td>Customer_ID</td><td>Link to Customers</td></tr>
+<tr><td>Product_Category</td><td>Digestive / Immunity / Energy</td></tr>
+<tr><td>Purchase_Date</td><td>Date</td></tr>
+<tr><td>Purchase_Value</td><td>€</td></tr>
+</table>
+</div>
+
+<div class="table-box">
+<h3>👆 Engagement</h3>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Customer_ID</td><td>Link</td></tr>
+<tr><td>Last_Open_Date</td><td>Last open</td></tr>
+<tr><td>Last_Click_Date</td><td>Last click</td></tr>
+<tr><td>Emails_Opened_90d</td><td>Number</td></tr>
+<tr><td>Clicks_90d</td><td>Number</td></tr>
+</table>
+</div>
+
+<div class="table-box">
+<h3>❤️ Preferences</h3>
+<table>
+<tr><th>Field</th><th>Description</th></tr>
+<tr><td>Customer_ID</td><td>Link</td></tr>
+<tr><td>Declared_Interest</td><td>Digestive / Immunity / Energy</td></tr>
+<tr><td>Preferred_Channel</td><td>Email / SMS / WhatsApp</td></tr>
+</table>
+</div>
+
+</div>
+
+<h2 id="data">Customer Data</h2>
+
+<p>
+Click on each of the cards to access the data of the customers.
+</p>
+
+<div class="grid">
+<div class="card" onclick="openModal('customers')">🧑 Customers</div>
+<div class="card" onclick="openModal('consent')">📬 Consent Channels</div>
+<div class="card" onclick="openModal('transactions')">🛒 Transactions</div>
+<div class="card" onclick="openModal('engagement')">👆 Engagement</div>
+<div class="card" onclick="openModal('preferences')">❤️ Preferences</div>
+</div>
+
+<!-- DATA MODEL SCHEMA -->
+<div class="schema">
+<h2>Data Model Schema</h2>
+
+<svg viewBox="0 0 900 400">
+
+<!-- CENTER TABLE -->
+<rect x="350" y="150" width="200" height="80" fill="#00094a" rx="10"/>
+<text x="450" y="195" text-anchor="middle" fill="white" font-size="14">Customers</text>
+
+<!-- TOP -->
+<rect x="350" y="20" width="200" height="60" fill="#006df5" rx="10"/>
+<text x="450" y="55" text-anchor="middle" fill="white">Consent_Channels</text>
+
+<!-- LEFT -->
+<rect x="50" y="150" width="200" height="60" fill="#006df5" rx="10"/>
+<text x="150" y="185" text-anchor="middle" fill="white">Transactions</text>
+
+<!-- RIGHT -->
+<rect x="650" y="150" width="200" height="60" fill="#006df5" rx="10"/>
+<text x="750" y="185" text-anchor="middle" fill="white">Engagement</text>
+
+<!-- BOTTOM -->
+<rect x="350" y="300" width="200" height="60" fill="#006df5" rx="10"/>
+<text x="450" y="335" text-anchor="middle" fill="white">Preferences</text>
+
+<!-- CONNECTING LINES -->
+<line x1="450" y1="150" x2="450" y2="80" stroke="#00094a" stroke-width="2"/>
+<line x1="350" y1="190" x2="250" y2="190" stroke="#00094a" stroke-width="2"/>
+<line x1="550" y1="190" x2="650" y2="190" stroke="#00094a" stroke-width="2"/>
+<line x1="450" y1="230" x2="450" y2="300" stroke="#00094a" stroke-width="2"/>
+
+</svg>
+
+<p>All tables connect using <strong>Customer_ID</strong></p>
+</div>
+
+</div>
+</section>
+
+<!-- MODALS -->
+
+<!-- CUSTOMERS -->
+<div id="customers" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('customers')">&times;</span>
+<h3>Customers</h3>
+<table>
+<tr><th>ID</th><th>Age</th><th>Gender</th><th>Country</th><th>Date</th></tr>
+<tr><td>1</td><td>25</td><td>M</td><td>Portugal</td><td>2023-01-10</td></tr>
+<tr><td>2</td><td>34</td><td>F</td><td>Spain</td><td>2023-02-14</td></tr>
+<tr><td>3</td><td>29</td><td>F</td><td>France</td><td>2023-03-20</td></tr>
+<tr><td>4</td><td>41</td><td>M</td><td>Germany</td><td>2023-04-05</td></tr>
+<tr><td>5</td><td>22</td><td>Other</td><td>Italy</td><td>2023-05-18</td></tr>
+<tr><td>6</td><td>30</td><td>M</td><td>Portugal</td><td>2023-06-25</td></tr>
+<tr><td>7</td><td>37</td><td>F</td><td>Netherlands</td><td>2023-07-30</td></tr>
+<tr><td>8</td><td>45</td><td>M</td><td>Belgium</td><td>2023-08-12</td></tr>
+<tr><td>9</td><td>28</td><td>F</td><td>Portugal</td><td>2023-09-03</td></tr>
+<tr><td>10</td><td>33</td><td>M</td><td>Spain</td><td>2023-10-21</td></tr>
+</table>
+</div>
+</div>
+
+<!-- CONSENT -->
+<div id="consent" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('consent')">&times;</span>
+<h3>Consent Channels</h3>
+<table>
+<tr><th>ID</th><th>Email</th><th>SMS</th><th>WhatsApp</th></tr>
+<tr><td>1</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>2</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>3</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>4</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>5</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>6</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>7</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>8</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>9</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>10</td><td>No</td><td>No</td><td>No</td></tr>
+</table>
+</div>
+</div>
+
+<!-- TRANSACTIONS -->
+<div id="transactions" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('transactions')">&times;</span>
+<h3>Transactions</h3>
+<table>
+<tr><th>ID</th><th>Cust</th><th>Category</th><th>Date</th><th>Value</th></tr>
+<tr><td>1001</td><td>1</td><td>Digestive</td><td>2024-01-05</td><td>25.50€</td></tr>
+<tr><td>1002</td><td>2</td><td>Immunity</td><td>2024-01-10</td><td>40.00€</td></tr>
+<tr><td>1003</td><td>3</td><td>Energy</td><td>2024-01-12</td><td>15.75€</td></tr>
+<tr><td>1004</td><td>4</td><td>Digestive</td><td>2024-01-15</td><td>30.20€</td></tr>
+<tr><td>1005</td><td>5</td><td>Immunity</td><td>2024-01-18</td><td>50.00€</td></tr>
+<tr><td>1006</td><td>6</td><td>Energy</td><td>2024-01-22</td><td>20.00€</td></tr>
+<tr><td>1007</td><td>7</td><td>Digestive</td><td>2024-01-25</td><td>60.30€</td></tr>
+<tr><td>1008</td><td>8</td><td>Immunity</td><td>2024-01-28</td><td>45.10€</td></tr>
+<tr><td>1009</td><td>9</td><td>Energy</td><td>2024-02-01</td><td>18.90€</td></tr>
+<tr><td>1010</td><td>10</td><td>Digestive</td><td>2024-02-05</td><td>27.40€</td></tr>
+</table>
+</div>
+</div>
+
+<!-- ENGAGEMENT -->
+<div id="engagement" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('engagement')">&times;</span>
+<h3>Engagement</h3>
+<table>
+<tr><th>ID</th><th>Open</th><th>Click</th><th>Opened</th><th>Clicks</th></tr>
+<tr><td>1</td><td>2024-03-01</td><td>2024-03-02</td><td>12</td><td>5</td></tr>
+<tr><td>2</td><td>2024-03-03</td><td>2024-03-03</td><td>8</td><td>3</td></tr>
+<tr><td>3</td><td>2024-03-04</td><td>2024-03-05</td><td>5</td><td>2</td></tr>
+<tr><td>4</td><td>2024-03-05</td><td>2024-03-06</td><td>15</td><td>7</td></tr>
+<tr><td>5</td><td>2024-03-06</td><td>2024-03-07</td><td>3</td><td>1</td></tr>
+<tr><td>6</td><td>2024-03-07</td><td>2024-03-08</td><td>10</td><td>4</td></tr>
+<tr><td>7</td><td>2024-03-08</td><td>2024-03-09</td><td>6</td><td>2</td></tr>
+<tr><td>8</td><td>2024-03-09</td><td>2024-03-10</td><td>9</td><td>3</td></tr>
+<tr><td>9</td><td>2024-03-10</td><td>2024-03-11</td><td>11</td><td>6</td></tr>
+<tr><td>10</td><td>2024-03-11</td><td>2024-03-12</td><td>4</td><td>1</td></tr>
+</table>
+</div>
+</div>
+
+<!-- PREFERENCES -->
+<div id="preferences" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('preferences')">&times;</span>
+<h3>Preferences</h3>
+<table>
+<tr><th>ID</th><th>Interest</th><th>Channel</th></tr>
+<tr><td>1</td><td>Digestive</td><td>Email</td></tr>
+<tr><td>2</td><td>Immunity</td><td>SMS</td></tr>
+<tr><td>3</td><td>Energy</td><td>WhatsApp</td></tr>
+<tr><td>4</td><td>Digestive</td><td>Email</td></tr>
+<tr><td>5</td><td>Immunity</td><td>WhatsApp</td></tr>
+<tr><td>6</td><td>Energy</td><td>SMS</td></tr>
+<tr><td>7</td><td>Digestive</td><td>Email</td></tr>
+<tr><td>8</td><td>Immunity</td><td>SMS</td></tr>
+<tr><td>9</td><td>Energy</td><td>WhatsApp</td></tr>
+<tr><td>10</td><td>Digestive</td><td>Email</td></tr>
+</table>
+</div>
+</div>
+
+<script>
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function scrollToData(){ document.getElementById('data').scrollIntoView({behavior:'smooth'}); }
+window.onclick = function(e){
+  document.querySelectorAll('.modal').forEach(m=>{
+    if(e.target===m) m.style.display='none';
+  });
+}
+</script>
+
+</body>
+</html>
